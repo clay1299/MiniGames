@@ -1,6 +1,6 @@
 # Privacy Policy for Color Clash
 
-**Last Updated: January 2025**
+**Last Updated: December 2026**
 
 ## Overview
 
@@ -77,9 +77,9 @@ You have the right to:
 
 ## Contact Us
 
-If you have questions about this Privacy Policy, contact us at:
-- **Email**: [your-email@example.com]
-- **Website**: [your-website.com]
+Color Clash is provided by 6x7, CVR 46919505, Denmark. If you have questions about this Privacy Policy, contact us at:
+- **Email**: admin@6x7.gr
+- **Website**: https://6x7.gr
 
 ## Legal Compliance
 

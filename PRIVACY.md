@@ -1,9 +1,9 @@
 # Privacy Policy — MiniGames Arcade
 
-_Last updated: 2026-05-25_
+_Last updated: 2026-12-01_
 
 MiniGames Arcade ("the Games", "we", "us") is a collection of seven free browser
-games maintained by Philippos Ktistakis. This policy explains what data the
+games provided by 6x7, CVR 46919505, Denmark. This policy explains what data the
 Games collect — and what they don't.
 
 ## TL;DR
@@ -78,5 +78,5 @@ If that ever changes, this policy will be updated **before** the change ships.
 
 ## Contact
 
-Questions or concerns: open an issue at
+Questions or concerns: email admin@6x7.gr or open an issue at
 <https://github.com/philipposk/MiniGames/issues>.

@@ -1,6 +1,6 @@
 # Terms of Use — MiniGames Arcade
 
-_Last updated: 2026-05-25_
+_Last updated: 2026-12-01_
 
 ## 1. Acceptance
 
@@ -51,4 +51,5 @@ Continuing to play after an update means you accept the new Terms.
 
 ## 9. Contact
 
+The Games are provided by 6x7, CVR 46919505, Denmark. Email: admin@6x7.gr.
 Issues: <https://github.com/philipposk/MiniGames/issues>.
