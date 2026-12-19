@@ -252,7 +252,8 @@
                 el('button', { class: 'icon-btn', 'aria-label': 'Leaderboard', onclick: () => navigate('#leaderboard') }, '🏆'),
                 el('button', { class: 'icon-btn', 'aria-label': 'Achievements', onclick: () => navigate('#achievements') }, '✓'),
                 el('button', { class: 'icon-btn', 'aria-label': 'Shop', onclick: () => navigate('#shop') }, '$'),
-                el('button', { class: 'icon-btn', 'aria-label': 'How to play', onclick: () => navigate('#how-to') }, '?')
+                el('button', { class: 'icon-btn', 'aria-label': 'How to play', onclick: () => navigate('#how-to') }, '?'),
+                el('button', { class: 'icon-btn', 'aria-label': 'Exit', onclick: () => { location.href = '../'; } }, '🚪')
             ])
         ]);
     }

@@ -57,7 +57,7 @@ const COST_GROWTH = 1.15;
 const MOSS_UPGRADES = [
   { id: 'cushion', glyph: '🌿', name: 'Moss Cushion',   cost: 5,   growth: 2.0, max: 10, effect: 'tap',  amount: 0.35, desc: '+35% grit per tap, per level.' },
   { id: 'roots',   glyph: '🌱', name: 'Deep Roots',     cost: 15,  growth: 2.1, max: 10, effect: 'gps',  amount: 0.30, desc: '+30% passive erosion, per level.' },
-  { id: 'patina',  glyph: '🪨', name: 'Patina',         cost: 40,  growth: 2.4, max: 8,  effect: 'moss', amount: 0.50, desc: '+50% moss growth rate, per level.' },
+  { id: 'patina',  glyph: '🟩', name: 'Patina',         cost: 40,  growth: 2.4, max: 8,  effect: 'moss', amount: 0.50, desc: '+50% moss growth rate, per level.' },
   { id: 'symbio',  glyph: '🍄', name: 'Symbiosis',      cost: 120, growth: 2.6, max: 6,  effect: 'all',  amount: 0.25, desc: '+25% to everything, per level.' },
   { id: 'spores',  glyph: '💨', name: 'Spore Cloud',    cost: 300, growth: 3.0, max: 5,  effect: 'crack',amount: 0.20, desc: 'Cracks appear 20% more often, per level.' },
   { id: 'ancient', glyph: '🌳', name: 'Ancient Growth', cost: 900, growth: 4.0, max: 4,  effect: 'all',  amount: 1.00, desc: 'Doubles everything, per level. Yes, really.' }
@@ -1182,6 +1182,8 @@ const UI = {
 
   // ---- list building --------------------------------------------------------
   buildLists() {
+    const tr = (s) => (window.MGI18n && MGI18n.t ? MGI18n.t(s) : s);
+
     const up = $('#upgrade-list');
     up.innerHTML = '';
     for (const u of UPGRADES) {
@@ -1196,6 +1198,7 @@ const UI = {
         '<span class="buy"><span class="cost"></span><span class="owned"></span></span>';
       up.appendChild(b);
     }
+
     const mo = $('#moss-list');
     mo.innerHTML = '';
     for (const m of MOSS_UPGRADES) {
@@ -1210,6 +1213,7 @@ const UI = {
         '<span class="buy"><span class="cost"></span><span class="owned"></span></span>';
       mo.appendChild(b);
     }
+
     const eras = $('#era-list');
     eras.innerHTML = '';
     ERAS.forEach((e, i) => {
@@ -1218,21 +1222,23 @@ const UI = {
       row.setAttribute('data-era', String(i));
       row.innerHTML =
         '<span class="glyph">' + (i === 0 ? '•' : i < 3 ? '▫' : i < 6 ? '◆' : '⬢') + '</span>' +
-        '<span><span class="era-name">' + e.name + '</span><span class="era-req">' +
-        (i === 0 ? 'starting form' : fmt(e.req) + ' lifetime grit') + '</span></span>' +
+        '<span><span class="era-name">' + tr(e.name) + '</span><span class="era-req">' +
+        (i === 0 ? tr('starting form') : fmt(e.req) + ' ' + tr('lifetime grit')) + '</span></span>' +
         '<span class="era-x">×' + e.mult + '</span>';
       eras.appendChild(row);
     });
+
     const ach = $('#ach-list');
     ach.innerHTML = '';
     for (const a of ACHIEVEMENTS) {
       const d = document.createElement('div');
       d.className = 'ach';
       d.setAttribute('data-ach', a.id);
-      d.innerHTML = '<span class="a-icon">' + a.icon + '</span><span class="a-name">' + a.name + '</span>';
+      d.innerHTML = '<span class="a-icon">' + a.icon + '</span><span class="a-name">' + tr(a.name) + '</span>';
       ach.appendChild(d);
     }
   },
+
 
   selectTab(tab) {
     $$('.tabbar .tab').forEach(t => {
@@ -1286,6 +1292,7 @@ const UI = {
     if (Game.screen === 'menu') { this.refreshMenu(); return; }
     if (Game.screen !== 'game') return;
     const s = Game.state;
+    const tr = (str) => (window.MGI18n && MGI18n.t ? MGI18n.t(str) : str);
 
     for (const u of UPGRADES) {
       const el = $('.item[data-id="' + u.id + '"][data-action="buy"]');
@@ -1296,10 +1303,12 @@ const UI = {
       if (!revealed) continue;
       const cost = Economy.upgradeCost(u.id);
       const each = u.rate * Economy.eraMult() * Economy.sedimentMult() * Economy.mossBonus('gps');
-      el.querySelector('.name').textContent = u.name;
-      el.querySelector('.sub').textContent = fmt(each) + '/s each · ' + u.desc;
+      el.querySelector('.name').textContent = tr(u.name);
+      el.querySelector('.sub').textContent = fmt(each) + tr('/s each · ') + tr(u.desc);
       el.querySelector('.cost').textContent = fmt(cost);
-      el.querySelector('.owned').textContent = owned ? owned + ' owned · ' + fmt(owned * each) + '/s' : 'none yet';
+      el.querySelector('.owned').textContent = owned
+        ? owned + ' ' + tr('owned') + ' · ' + fmt(owned * each) + tr('/s')
+        : tr('none yet');
     }
 
     for (const m of MOSS_UPGRADES) {
@@ -1307,10 +1316,10 @@ const UI = {
       if (!el) continue;
       const lvl = s.mossUps[m.id] || 0;
       const maxed = lvl >= m.max;
-      el.querySelector('.name').textContent = m.name;
-      el.querySelector('.sub').textContent = m.desc;
-      el.querySelector('.cost').textContent = maxed ? 'MAX' : fmt(Economy.mossCost(m.id)) + ' moss';
-      el.querySelector('.owned').textContent = 'lvl ' + lvl + '/' + m.max;
+      el.querySelector('.name').textContent = tr(m.name);
+      el.querySelector('.sub').textContent = tr(m.desc);
+      el.querySelector('.cost').textContent = maxed ? tr('MAX') : fmt(Economy.mossCost(m.id)) + ' ' + tr('moss');
+      el.querySelector('.owned').textContent = tr('lvl') + ' ' + lvl + '/' + m.max;
     }
 
     $$('.era-row').forEach(row => {
@@ -1325,10 +1334,12 @@ const UI = {
     $('#prestige-bonus').textContent = '×' + (1 + (s.sediment + gain) * 0.02).toFixed(2);
     const pb = $('#btn-prestige');
     pb.disabled = gain <= 0;
-    pb.textContent = gain > 0 ? 'ERODE FOR ' + fmt(gain) : 'NEED ' + fmt(PRESTIGE_MIN) + ' LIFETIME GRIT';
+    pb.textContent = gain > 0
+      ? tr('ERODE FOR ') + fmt(gain)
+      : tr('NEED ') + fmt(PRESTIGE_MIN) + tr(' LIFETIME GRIT');
     $('#prestige-desc').textContent = gain > 0
-      ? 'Crumble everything back to gravel. Sediment is permanent: +2% to everything, forever, per point.'
-      : 'You are not worn down enough yet. Keep eroding.';
+      ? tr('Crumble everything back to gravel. Sediment is permanent: +2% to everything, forever, per point.')
+      : tr('You are not worn down enough yet. Keep eroding.');
 
     this.renderStats();
     for (const a of ACHIEVEMENTS) {
@@ -1337,6 +1348,7 @@ const UI = {
     }
     this.refreshLive();
   },
+
   renderStats() {
     const s = Game.state, st = s.stats;
     const rows = [

@@ -225,12 +225,17 @@ class BounceBall {
             this._resizeBound = () => this.resizeCanvas();
             window.addEventListener('resize', this._resizeBound);
             window.addEventListener('orientationchange', this._resizeBound);
+            if (window.ResizeObserver) {
+                new ResizeObserver(this._resizeBound).observe(canvas);
+            }
         }
         this.setupInputListeners();
     }
 
     setSettings(s) {
         this.settings = Object.assign(this.settings, s);
+        const sens = parseFloat(this.settings.sensitivity);
+        this.settings.sensitivity = Number.isFinite(sens) && sens > 0 ? sens : 1.0;
         this.applyMusicVolume();
     }
 
@@ -241,28 +246,35 @@ class BounceBall {
     setupInputListeners() {
         if (this._inputBound) return;
         this._inputBound = true;
-        const c = this.canvas;
-        if (c) {
-            c.addEventListener('mousemove', (e) => {
-                const rect = c.getBoundingClientRect();
-                this.mouseX = (e.clientX - rect.left) * this.settings.sensitivity +
-                    (rect.width / 2) * (1 - this.settings.sensitivity);
-                this.keyboardActive = false;
-            });
-            const handleTouch = (e) => {
-                if (!e.touches || !e.touches[0]) return;
-                e.preventDefault();
-                const rect = c.getBoundingClientRect();
-                this.mouseX = (e.touches[0].clientX - rect.left) * this.settings.sensitivity +
-                    (rect.width / 2) * (1 - this.settings.sensitivity);
-                this.keyboardActive = false;
-                this.unlockAudio();
-            };
-            c.addEventListener('touchstart', handleTouch, { passive: false });
-            c.addEventListener('touchmove', handleTouch, { passive: false });
-            c.addEventListener('click', () => this.unlockAudio());
-            c.addEventListener('contextmenu', (e) => e.preventDefault());
-        }
+
+        const sens = () => {
+            const v = parseFloat(this.settings.sensitivity);
+            return Number.isFinite(v) && v > 0 ? v : 1.0;
+        };
+
+        window.addEventListener('mousemove', (e) => {
+            if (!this.canvas || this.state !== GameState.PLAYING) return;
+            const rect = this.canvas.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const s = sens();
+            this.mouseX = (e.clientX - rect.left) * s + (rect.width / 2) * (1 - s);
+            this.keyboardActive = false;
+        });
+
+        const handleTouch = (e) => {
+            if (!this.canvas || this.state !== GameState.PLAYING) return;
+            if (!e.touches || !e.touches[0]) return;
+            const rect = this.canvas.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const s = sens();
+            this.mouseX = (e.touches[0].clientX - rect.left) * s + (rect.width / 2) * (1 - s);
+            this.keyboardActive = false;
+            this.unlockAudio();
+        };
+
+        window.addEventListener('touchstart', handleTouch, { passive: true });
+        window.addEventListener('touchmove', handleTouch, { passive: true });
+        window.addEventListener('click', () => this.unlockAudio());
 
         window.addEventListener('keydown', (e) => {
             const key = e.key.toLowerCase();
@@ -301,22 +313,24 @@ class BounceBall {
         });
     }
 
+
     resizeCanvas() {
         if (!this.canvas) return;
-        const dpr = window.devicePixelRatio || 1;
-        let cssWidth, cssHeight;
+        const rect = this.canvas.getBoundingClientRect();
+        // Если канвас скрыт (в меню/настройках), ничего не делаем
+        if (rect.width === 0 || rect.height === 0) return;
 
-        if (this.canvas.offsetWidth === 0 || this.canvas.offsetHeight === 0) {
-            cssWidth = window.innerWidth;
-            cssHeight = Math.max(300, window.innerHeight - 200);
-        } else {
-            const rect = this.canvas.getBoundingClientRect();
-            cssWidth = rect.width;
-            cssHeight = rect.height;
+        const dpr = window.devicePixelRatio || 1;
+        const winH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        let cssWidth = rect.width;
+        let cssHeight = rect.height;
+
+        if (rect.top + cssHeight > winH) {
+            cssHeight = Math.max(250, winH - rect.top);
         }
 
-        const oldW = this.canvas.width / (this.dpr || 1);
-        const oldH = this.canvas.height / (this.dpr || 1);
+        const oldW = this.viewW || 0;
+        const oldH = this.viewH || 0;
 
         this.canvas.width = Math.floor(cssWidth * dpr);
         this.canvas.height = Math.floor(cssHeight * dpr);
@@ -325,23 +339,25 @@ class BounceBall {
         this.viewW = cssWidth;
         this.viewH = cssHeight;
 
+        const paddleOffset = 50;
         if (this.state === GameState.PLAYING || this.state === GameState.PAUSED) {
-            if (oldW > 0 && oldH > 0) {
+            if (oldW > 0 && oldH > 0 && Number.isFinite(this.paddle.x)) {
                 const sx = cssWidth / oldW;
                 const sy = cssHeight / oldH;
                 for (const ball of this.balls) {
                     ball.x *= sx;
-                    ball.y *= sy;
+                    ball.y = Math.min(ball.y * sy, cssHeight - paddleOffset - ball.radius - 10);
                 }
-                this.paddle.x *= sx;
-                this.paddle.y = cssHeight - 50;
+                this.paddle.x = Math.max(0, Math.min(cssWidth - this.paddle.width, this.paddle.x * sx));
+                this.paddle.y = cssHeight - paddleOffset;
                 for (const brick of this.bricks) {
                     brick.x *= sx;
                     brick.y *= sy;
                     brick.width *= sx;
                 }
             } else {
-                this.paddle.y = cssHeight - 50;
+                this.paddle.x = cssWidth / 2 - this.paddle.width / 2;
+                this.paddle.y = cssHeight - paddleOffset;
             }
         }
     }
@@ -447,6 +463,12 @@ class BounceBall {
         this.paddle.widthTimer = 0;
         this.speedMultiplier = 1;
         this.speedTimer = 0;
+
+        this.mouseX = null;
+        this.keys = {};
+        this.keyboardActive = false;
+        this.viewW = 0;
+        this.viewH = 0;
 
         requestAnimationFrame(() => {
             this.resizeCanvas();

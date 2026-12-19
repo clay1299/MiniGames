@@ -57,6 +57,7 @@ h2 { font-size: 22px; letter-spacing: 1px; text-align: center; margin-bottom: 4p
   border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
   padding: 14px 16px; font-size: 16px; font-weight: 700; letter-spacing: 1px;
   cursor: pointer; transition: transform .08s, background .15s, border-color .15s;
+  text-decoration: none;
   font-family: inherit; }
 .btn:hover, .btn:focus { background: rgba(0,255,209,0.10); border-color: var(--neon); outline: none; }
 .btn:active { transform: scale(0.97); }

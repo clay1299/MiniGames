@@ -46,5 +46,6 @@ window.MG_DICT = Object.assign(window.MG_DICT || {}, {
   "Skies": { "el": "Ουρανοί", "tr": "Gökyüzü", "ru": "Небеса" },
   "Dream": { "el": "Όνειρο", "tr": "Rüya", "ru": "Мечта" },
   "Race": { "el": "Αγώνας", "tr": "Yarış", "ru": "Гонка" },
-  "Galaxy": { "el": "Γαλαξίας", "tr": "Galaksi", "ru": "Галактика" }
+  "Galaxy": { "el": "Γαλαξίας", "tr": "Galaksi", "ru": "Галактика" },
+  "Back to games" : { "el": "Πίσω στα παιχνίδια", "tr": "Oyunlara dön", "ru": "Назад к играм" }
 });

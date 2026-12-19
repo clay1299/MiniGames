@@ -1007,13 +1007,17 @@ class ColorClash {
 
         this.generateColorPair();
 
-        if (this.leftBar) this.leftBar.style.transform = `translateX(-100px)`;
-        if (this.rightBar) this.rightBar.style.transform = `translateX(${window.innerWidth + 100}px)`;
+        const containerWidth = this.gameCanvas ? this.gameCanvas.clientWidth : window.innerWidth;
+        const barWidth = this.leftBar ? this.leftBar.offsetWidth : 60;
+
+        if (this.leftBar) this.leftBar.style.transform = `translateX(${-barWidth}px)`;
+        if (this.rightBar) this.rightBar.style.transform = `translateX(${containerWidth}px)`;
         if (this.feedbackEl) { this.feedbackEl.textContent = ''; this.feedbackEl.className = 'feedback'; }
 
         this.updateComboDisplay();
         this.animationFrame = requestAnimationFrame((ts) => this.animate(ts));
     }
+
 
     rand() {
         return this.dailyRng ? this.dailyRng() : Math.random();
@@ -1072,27 +1076,29 @@ class ColorClash {
         const dt = Math.min(0.05, (timestamp - this.lastTimestamp) / 1000);
         this.lastTimestamp = timestamp;
 
-        const screenWidth = window.innerWidth;
+        const containerWidth = this.gameCanvas ? this.gameCanvas.clientWidth : window.innerWidth;
+        const barWidth = this.leftBar.offsetWidth || 60;
         const delta = this.currentPxPerSecond * dt;
 
         this.leftPos += delta;
         this.rightPos += delta;
 
-        const leftBarX = -100 + this.leftPos;
-        const rightBarX = screenWidth + 100 - this.rightPos;
+        const leftBarX = -barWidth + this.leftPos;
+        const rightBarX = containerWidth - this.rightPos;
 
         this.leftBar.style.transform = `translateX(${leftBarX}px)`;
         this.rightBar.style.transform = `translateX(${rightBarX}px)`;
 
-        const leftBarCenter = leftBarX + 30;
-        const rightBarCenter = rightBarX + 30;
+        const leftBarCenter = leftBarX + barWidth / 2;
+        const rightBarCenter = rightBarX + barWidth / 2;
 
-        if (!this.hasScored && leftBarCenter > screenWidth + 20 && rightBarCenter < -20) {
+        if (!this.hasScored && leftBarCenter > containerWidth + 20 && rightBarCenter < -20) {
             this.handleMiss();
             return;
         }
         this.animationFrame = requestAnimationFrame((ts) => this.animate(ts));
     }
+
 
     cleanupRound() {
         this.isMoving = false;

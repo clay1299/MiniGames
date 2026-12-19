@@ -97,6 +97,7 @@ body {
   letter-spacing: 1.2px;
   cursor: pointer;
   transition: transform .12s ease, background .15s ease, opacity .15s ease;
+  text-decoration: none;
 }
 .btn:hover { background: rgba(255,255,255,0.12); }
 .btn:active { transform: scale(0.97); }
@@ -240,6 +241,9 @@ body {
   padding: 10px 12px; border-radius: 12px;
   border: 1px solid var(--card-border);
   background: rgba(255,255,255,0.04);
+}
+.era-name {
+  margin-right: 8px;
 }
 .era-row.is-current { border-color: var(--accent); background: rgba(217, 199, 163, 0.12); }
 .era-row.is-locked { opacity: 0.45; }

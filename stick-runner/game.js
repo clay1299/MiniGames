@@ -59,41 +59,49 @@
 
   // ---------- spawning ----------
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  function spawn() {
+    function spawn() {
     var sp = S.speed, x = S.scroll + W + 60;
-    var gapMin = sp * 0.62 + 170; // time to react + land, grows with speed
+    var gapMin = sp * 0.65 + 190;
     var level = Math.min(1, S.dist / 1800);
     var r = Math.random(), kind;
     if (S.dist < 60) kind = 'block';
     else if (r < 0.45) kind = 'block';
     else if (r < 0.72) kind = 'bar';
-    else if (r < 0.86 + 0) kind = level > 0.25 ? 'double' : 'block';
+    else if (r < 0.86) kind = level > 0.25 ? 'double' : 'block';
     else kind = 'tall';
+
     if (kind === 'block') {
-      var h = rnd(34, 50 + 14 * level), w = rnd(26, 40);
+      var h = rnd(50, 74 + 16 * level), w = rnd(40, 58);
       S.obs.push({ k: 'block', x: x, w: w, h: h });
-      coinArc(x + w / 2, GROUND - h - 70);
+      coinArc(x + w / 2, GROUND - h - 55);
     } else if (kind === 'tall') {
-      var th = rnd(70, 86);
-      S.obs.push({ k: 'block', x: x, w: 30, h: th });
-      coinArc(x + 15, GROUND - th - 60);
+      var th = rnd(90, 114), tw = rnd(40, 50);
+      S.obs.push({ k: 'block', x: x, w: tw, h: th });
+      coinArc(x + tw / 2, GROUND - th - 50);
     } else if (kind === 'double') {
-      var h2 = rnd(34, 46), gap = sp * 0.36 + 70;
-      S.obs.push({ k: 'block', x: x, w: 28, h: h2 });
-      S.obs.push({ k: 'block', x: x + gap, w: 28, h: h2 });
+      var h2 = rnd(48, 64), gap = sp * 0.38 + 85;
+      S.obs.push({ k: 'block', x: x, w: 38, h: h2 });
+      S.obs.push({ k: 'block', x: x + gap, w: 38, h: h2 });
+      coinArc(x + gap / 2 + 19, GROUND - h2 - 58);
       gapMin += gap;
     } else {
-      // overhead bar: bottom edge 46 above ground; slide height is 34
-      var len = rnd(70, 140 + 80 * level);
-      S.obs.push({ k: 'bar', x: x, w: len, y0: GROUND - 300, y1: GROUND - 46 });
-      for (var i = 0; i < 4; i++) S.coinsList.push({ x: x + 10 + i * (len / 4), y: GROUND - 18, got: false });
+      var len = rnd(95, 175 + 90 * level);
+      S.obs.push({ k: 'bar', x: x, w: len, y0: GROUND - 320, y1: GROUND - 42 });
+      for (var i = 0; i < 4; i++) S.coinsList.push({ x: x + 14 + i * (len / 4), y: GROUND - 18, got: false });
     }
-    if (Math.random() < 0.35) for (var j = 0; j < 5; j++) S.coinsList.push({ x: x + gapMin * 0.55 + j * 34, y: GROUND - 30, got: false });
+    if (Math.random() < 0.35) {
+      for (var j = 0; j < 5; j++) S.coinsList.push({ x: x + gapMin * 0.52 + j * 38, y: GROUND - 28, got: false });
+    }
     S.nextAt = x + gapMin + rnd(0, 220 * (1.1 - level));
   }
+
   function coinArc(cxw, top) {
-    for (var i = -2; i <= 2; i++) S.coinsList.push({ x: cxw + i * 30, y: top + Math.abs(i) * Math.abs(i) * 9, got: false });
+    var stepX = Math.max(40, S.speed * 0.085);
+    for (var i = -2; i <= 2; i++) {
+      S.coinsList.push({ x: cxw + i * stepX, y: top + Math.abs(i) * Math.abs(i) * 7, got: false });
+    }
   }
+
 
   // ---------- input ----------
   var held = false, startY = 0, startT = 0, swiped = false;
@@ -112,7 +120,7 @@
   cv.addEventListener('pointerdown', function (e) {
     if (mode !== 'run') return;
     held = true; swiped = false; startY = e.clientY; startT = performance.now();
-    jumpPending = true; jumpTimer = setTimeout(fireJump, 70);
+    jumpPending = true;
   });
   var jumpPending = false, jumpTimer = 0;
   function fireJump() { if (jumpPending) { jumpPending = false; jump(); } }
@@ -220,10 +228,20 @@
       if (o.k === 'block') { oy0 = GROUND - o.h + 3; oy1 = GROUND; } else { oy0 = o.y0; oy1 = o.y1; }
       if (r > ox0 && l < ox1 && bot > oy0 && top < oy1) { die(); return; }
     }
+    var pyCenter = (top + bot) / 2;
     for (var c = S.coinsList.length - 1; c >= 0; c--) {
       var co = S.coinsList[c];
       if (co.x < S.scroll - 80) { S.coinsList.splice(c, 1); continue; }
-      if (!co.got && Math.abs(co.x - hx) < 22 && co.y > top - 14 && co.y < bot + 10) {
+
+      var dx = hx - co.x, dy = pyCenter - co.y;
+      var distSq = dx * dx + dy * dy;
+      if (distSq < 95 * 95 && distSq > 1) {
+        var d = Math.sqrt(distSq);
+        co.x += (dx / d) * 420 * dt;
+        co.y += (dy / d) * 420 * dt;
+      }
+
+      if (!co.got && Math.abs(co.x - hx) < 30 && co.y > top - 20 && co.y < bot + 16) {
         co.got = true; S.coins++; $('coins').textContent = S.coins;
         beep(990 + (S.coins % 5) * 80, 0.08, 'sine', 0.05);
         for (var z = 0; z < 6; z++) S.parts.push(part(co.x, co.y, rnd(-120, 120), rnd(-220, -40), '#ffd447', 0.4));
@@ -336,6 +354,27 @@
       var wob = Math.abs(Math.cos(S.t * 5 + co.x * 0.05));
       cx.fillStyle = '#ffc928'; cx.beginPath(); cx.ellipse(cxp, co.y, 9 * (0.35 + 0.65 * wob), 9, 0, 0, 7); cx.fill();
       cx.fillStyle = '#fff4b0'; cx.beginPath(); cx.ellipse(cxp - 2 * wob, co.y - 2, 3 * wob, 3, 0, 0, 7); cx.fill();
+    }
+    //wind
+    if (S.speed > 450) {
+      var windStrength = Math.min(1, (S.speed - 450) / 300);
+      cx.save();
+      cx.strokeStyle = 'rgba(255, 255, 255, ' + (0.12 + windStrength * 0.25) + ')';
+      cx.lineCap = 'round';
+      var count = Math.floor(4 + windStrength * 6);
+      for (var w = 0; w < count; w++) {
+        cx.lineWidth = 1.5 + (w % 2);
+        var wy = 55 + ((w * 67) % (GROUND - 80));
+        var speedMult = 1.7 + (w % 3) * 0.35;
+        var wx = W - ((S.scroll * speedMult + w * 290) % (W + 260));
+        var len = 70 + windStrength * 90 + (w % 3) * 25;
+        var wave = Math.sin(S.t * 10 + w) * 4;
+        cx.beginPath();
+        cx.moveTo(wx, wy);
+        cx.quadraticCurveTo(wx + len * 0.5, wy + wave, wx + len, wy);
+        cx.stroke();
+      }
+      cx.restore();
     }
     // player
     var p = S.p;
