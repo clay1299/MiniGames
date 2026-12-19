@@ -17,6 +17,10 @@ The games include a brick-breaker, a color-timing game, an endless runner, a cli
 ## Status
 Working website that you can also add to your phone like an app. The same files can be packaged into proper iOS and Android apps.
 
+## To try playing in browser
+
+[Click](https://clay1299.github.io/MiniGames/)
+
 ---
 ### For developers
 Pure HTML/CSS/JavaScript, no build step. Each game lives in its own self-contained folder and is a Progressive Web App (offline-capable via a versioned service worker + `manifest.webmanifest`). The root `index.html` is the arcade hub. Shared feature layer across games: hash routing, versioned `localStorage` namespaces, per-mode local leaderboards, achievements with coin economy/cosmetic shop, accessibility (real buttons, ARIA, focus-visible, reduced-motion), HiDPI canvas, WebAudio. Zero data collection (see `PRIVACY.md`). Run locally:
