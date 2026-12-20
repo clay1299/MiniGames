@@ -1,5 +1,5 @@
 /* MiniGames theme manager — vanilla, no deps.
- * Modes: 'light' | 'dark' | 'system' (default 'system' = follow prefers-color-scheme)
+ * Modes: 'light' | 'dark' | 'system' (default 'dark')
  * Persists per-game (and per-hub) under a caller-supplied key.
  * Apply order: caller MUST run an inline no-flash bootstrap in <head> too.
  */
@@ -7,8 +7,8 @@
   const KEY_DEFAULT = 'minigames:v1:theme';
   function isValid(v) { return v === 'light' || v === 'dark' || v === 'system'; }
   function readPref(key) {
-    try { const v = localStorage.getItem(key); return isValid(v) ? v : 'system'; }
-    catch (e) { return 'system'; }
+    try { const v = localStorage.getItem(key); return isValid(v) ? v : 'dark'; }
+    catch (e) { return 'dark'; }
   }
   function effective(pref) {
     if (pref === 'system') {
@@ -51,4 +51,5 @@
     },
     effective: function (key) { return effective(readPref(key || KEY_DEFAULT)); }
   };
+  apply('dark');
 })();

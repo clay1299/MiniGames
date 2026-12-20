@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru" data-theme="dark" style="color-scheme: dark;">
 <head>
   <meta charset="utf-8" />
+  <meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#e6e8ec" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
@@ -111,9 +112,9 @@
     }
 
     :root {
-      --hall: #e6e8ec;
-      --ink: #17191c;
-      --quiet: #4c5360;
+      --hall: #101114;
+      --ink: #f3f1ea;
+      --quiet: #b7b3aa;
       --game-bounce: #14325f;
       --game-bounce-ink: #f4f7fb;
       --game-bounce-mark: #ff6b6b;
@@ -138,8 +139,9 @@
       --game-rock: #3c342b;
       --game-rock-ink: #f7f0e6;
       --game-rock-mark: #9be05a;
-      color-scheme: light;
+      color-scheme: dark;
     }
+
     @media (prefers-color-scheme: dark) {
       :root {
         --hall: #101114;
@@ -164,9 +166,9 @@
       line-height: 1.25;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
-    ::selection { background: #17191c; color: #f3f1ea; }
-    @media (prefers-color-scheme: dark) { ::selection { background: #f3f1ea; color: #17191c; } }
+    ::selection { background: #f3f1ea; color: #17191c; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
 
     a { color: inherit; }
     button { font: inherit; color: inherit; }
