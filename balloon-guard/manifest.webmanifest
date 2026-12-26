@@ -1,0 +1,12 @@
+{
+    "name": "Balloon Guard",
+    "short_name": "Balloon Guard",
+    "description": "Protect the rising balloon by pushing falling obstacles away with your shield.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#0f172a",
+    "theme_color": "#0f172a",
+    "icons": []
+}

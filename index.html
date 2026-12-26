@@ -63,9 +63,11 @@
     "Turn the tower. Drop through the gaps.": {el:"Γύρνα τον πύργο. Πέσε από τα κενά.",tr:"Kuleyi çevir. Boşluklardan düş.",ru:"Вращай башню. Падай сквозь проёмы."},
     "Stack the blocks. Stay above the water.": {el:"Στοίβαξε τα τουβλάκια. Μείνε πάνω από το νερό.",tr:"Blokları üst üste koy. Suyun üstünde kal.",ru:"Складывай блоки. Держись над водой."},
     "The Rising": {el:"Η Άνοδος",tr:"Yükseliş"},
+    "Balloon Guard": { "el": "Φύλακας Μπαλονιού", "tr": "Balon Koruyucu", "ru": "Защита шарика" },
+    "Protect the rising balloon.": { "el": "Προστάτεψε το μπαλόνι που ανεβαίνει.", "tr": "Yükselen balonu koru.", "ru": "Защищай летящий вверх шарик." },
     "Coming soon": {el:"Έρχονται σύντομα",tr:"Yakında",ru:"Скоро"}, "Soon": {el:"Σύντομα",tr:"Yakında",ru:"Скоро"},
     "Skip to the games": {el:"Μετάβαση στα παιχνίδια",tr:"Oyunlara geç",ru:"Перейти к играм"},
-    "Keys 1 to 8 open a game.": {el:"Τα πλήκτρα 1 έως 8 ανοίγουν παιχνίδι.",tr:"1-8 tuşları bir oyun açar.",ru:"Клавиши от 1 до 8 открывают игру."},
+    "Keys 1 to 9 open a game.": {el:"Τα πλήκτρα 1 έως 9 ανοίγουν παιχνίδι.",tr:"1-9 tuşları bir oyun açar.",ru:"Клавиши от 1 до 9 открывают игру."},
     "No ads. No account. Progress stays on this device.": {el:"Χωρίς διαφημίσεις. Χωρίς λογαριασμό. Η πρόοδος μένει σε αυτή τη συσκευή.",tr:"Reklam yok. Hesap yok. İlerleme bu cihazda kalır.",ru:"Без рекламы. Без регистрации. Прогресс сохраняется на этом устройстве."},
     "Source": {el:"Κώδικας",tr:"Kaynak",ru:"Исходный код"}, "Hi": {el:"Γεια",tr:"Merhaba",ru:"Привет"},
     "Your name (max 24 chars):": {el:"Το όνομά σου (έως 24 χαρακτήρες):",tr:"Adın (en fazla 24 karakter):",ru:"Ваше имя (макс. 24 символа):"},
@@ -214,6 +216,7 @@
     .plate-crossy { --paint: var(--game-crossy); --plate-ink: var(--game-crossy-ink); --mark: var(--game-crossy-mark); }
     .plate-helix { --paint: var(--game-helix); --plate-ink: var(--game-helix-ink); --mark: var(--game-helix-mark); }
     .plate-rising { --paint: var(--game-rising); --plate-ink: var(--game-rising-ink); --mark: var(--game-rising-mark); }
+    .plate-balloon { --paint: #bae6fd; --plate-ink: #0c4a6e; --mark: #0284c7; }
     .plate-stick { --paint: var(--game-stick); --plate-ink: var(--game-stick-ink); --mark: var(--game-stick-mark); }
     .plate-piano { --paint: var(--game-piano); --plate-ink: var(--game-piano-ink); --mark: var(--game-piano-mark); }
     .plate-rock { --paint: var(--game-rock); --plate-ink: var(--game-rock-ink); --mark: var(--game-rock-mark); }
@@ -379,12 +382,13 @@
           <li><a class="plate plate-crossy" href="crossy-road/" data-game="Crossy Hop"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="18" width="12" height="12" rx="2" fill="currentColor"/><path d="M6 38h36M6 10h36" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/></svg><span class="copy"><span class="name">Crossy Hop</span><span class="how">Cross the roads, rivers and rails.</span><span class="meta"><span class="chip" data-i18n="Endless">Endless</span></span><span class="stat" data-stat="crossy-road"></span></span></a></li>
           <li><a class="plate plate-helix" href="helix-drop/" data-game="Helix Drop"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="21" y="4" width="6" height="40" fill="currentColor" opacity=".5"/><path d="M6 16h14M30 16h12M6 30h22M36 30h6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="25" cy="10" r="4" fill="currentColor"/></svg><span class="copy"><span class="name">Helix Drop</span><span class="how">Turn the tower. Drop through the gaps.</span><span class="meta"><span class="chip" data-i18n="Reflex">Reflex</span></span><span class="stat" data-stat="helix-drop"></span></span></a></li>
           <li><a class="plate plate-rising" href="the-rising/" data-game="The Rising"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="10" width="20" height="7" fill="currentColor"/><rect x="12" y="19" width="22" height="7" fill="currentColor"/><rect x="14" y="28" width="20" height="7" fill="currentColor"/><path d="M4 40q5-4 10 0t10 0t10 0t10 0" fill="none" stroke="currentColor" stroke-width="3"/></svg><span class="copy"><span class="name">The Rising</span><span class="how">Stack the blocks. Stay above the water.</span><span class="meta"><span class="chip" data-i18n="Precision">Precision</span></span><span class="stat" data-stat="the-rising"></span></span></a></li>
+          <li><a class="plate plate-balloon" href="balloon-guard/" data-game="Balloon Guard"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="14" r="7.5" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/><circle cx="16" cy="14" r="4.5" fill="currentColor"/><circle cx="28" cy="29" r="9.5" fill="currentColor"/><path d="M28 38.5c0 2.5-2.5 3.5-2.5 5.5s2.5 2 2.5 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span class="copy"><span class="name">Balloon Guard</span><span class="how">Protect the rising balloon.</span><span class="meta"><span class="chip" data-i18n="Endless">Endless</span></span><span class="stat" data-stat="balloon-guard"></span></span></a></li>
         </ul>
       </section>
     </main>
 
     <footer>
-      <p class="keys">Keys 1 to 8 open a game.</p>
+      <p class="keys">Keys 1 to 9 open a game.</p>
       <p>No ads. No account. Progress stays on this device.</p>
     </footer>
   </div>
